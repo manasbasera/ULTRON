@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a11">
+  <meta name="description" content="Ultron, online. A private browser based AI chat.">
+  <title>Ultron Online</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ultron Online home"><span class="brand-mark">U</span><span>ULTRON<span class="brand-light"> ONLINE</span></span></a>
+      <div class="connection"><span class="status-dot"></span><span id="status-text">PRIVATE SESSION</span></div>
+    </header>
+
+    <main id="login-view" class="login-view" hidden>
+      <section class="login-card">
+        <div class="eyebrow">SECURE CHANNEL · 01</div>
+        <div class="core-orb" aria-hidden="true"><span></span><i></i></div>
+        <h1>Good to see you, <em>Boss.</em></h1>
+        <p class="muted">Enter your private access phrase to open the channel.</p>
+        <form id="login-form">
+          <label for="password">Access phrase</label>
+          <div class="input-row"><input id="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Your access phrase"><button class="icon-button" type="button" id="show-password" aria-label="Show password">◉</button></div>
+          <button class="primary-button" type="submit">Open channel <span>↗</span></button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+        <p class="tiny-note">Your chats stay in this browser tab. This service stores no conversation history.</p>
+      </section>
+    </main>
+
+    <main id="chat-view" class="chat-view" hidden>
+      <section class="welcome" id="welcome-view">
+        <div class="eyebrow">SYSTEM ONLINE · GEMINI</div>
+        <div class="core-orb hero-orb" aria-hidden="true"><span></span><i></i></div>
+        <h1>At your service, <em>Boss.</em></h1>
+        <p class="muted">What shall we think through?</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Help me plan my priorities for today."><span>01</span> Plan my day</button>
+          <button class="suggestion" data-prompt="Explain a difficult idea simply, then give me an example."><span>02</span> Explain an idea</button>
+          <button class="suggestion" data-prompt="Help me improve this writing: "><span>03</span> Refine some writing</button>
+        </div>
+      </section>
+      <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <textarea id="message-input" rows="1" maxlength="12000" placeholder="Message Ultron…" aria-label="Message Ultron"></textarea>
+          <div class="composer-bottom"><span class="composer-note">Chat only · no access to your computer</span><button id="send-button" class="send-button" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <p class="footer-note">AI can make mistakes. Verify anything that matters.</p>
+      </div>
+      <button id="logout-button" class="logout-button" type="button">Lock channel</button>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
